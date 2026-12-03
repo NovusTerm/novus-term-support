@@ -16,6 +16,8 @@ Use **either** of these private channels — whichever you prefer:
    It is private between you and the maintainer.
 2. **Email** — **security@novusterm.com**. If you want to encrypt, say so in a
    first plaintext message and we will exchange keys.
+   If an email gets no acknowledgement within 72 hours, use the GitHub channel
+   above: it does not depend on mail delivery.
 
 ## What to include
 
