@@ -32,8 +32,13 @@ contains API keys and tokens.
 | Stage | Target |
 |---|---|
 | We acknowledge your report | within **72 hours** |
-| We confirm the issue and give you an assessment | within **7 days** |
-| We ship a fix, or explain why we will not | as fast as severity warrants |
+| We confirm the issue and give you an assessment, with its severity (CVSS v3.1) | within **7 days** |
+| A fixed release — **Critical** (9.0–10.0) | within **7 days** of the assessment |
+| A fixed release — **High** (7.0–8.9) | within **30 days** |
+| A fixed release — **Medium** (4.0–6.9) | within **90 days** |
+| A fixed release — **Low** (0.1–3.9) | in the next planned release |
+
+These are targets, not guarantees; when one will be missed, we tell you why and when instead.
 
 We practise **coordinated disclosure**: we will agree a disclosure date with you,
 credit you in the advisory and the changelog unless you ask us not to, and we
@@ -51,5 +56,18 @@ compromised machine, and social engineering.
 
 ## Supported versions
 
-Security updates are provided for the **latest released version**. Update before
-reporting; the issue may already be fixed.
+Security fixes ship in a new release. Only the **latest `1.x` release** is supported; an
+older build is not patched, so update before reporting — the issue may already be fixed.
+
+| Version | Supported |
+|---------|-----------|
+| Latest `1.x` | ✅ |
+| Older `1.x`, any `0.x` | ❌ |
+
+## How releases are signed
+
+Every release is signed with an Apple **Developer ID Application** certificate, **Team ID
+`88Q856RL2A`**, with the hardened runtime, and notarized by Apple. The in-app updater refuses
+an update whose signature does not match the key built into the app. Check a copy with
+`codesign --verify --deep --strict /Applications/NovusTerm.app` and
+`spctl -a -vv /Applications/NovusTerm.app`.
